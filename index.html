@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya Sayang</title>
+    <style>
+        :root {
+            --pink-bg: #ffe4e1;
+            --heart-color: #ff6b81;
+            --envelope-color: #ff8c94;
+            --text-color: #4a4a4a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--pink-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Hujan Hati */
+        .heart-fall {
+            position: absolute;
+            top: -10%;
+            color: var(--heart-color);
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Amplop dengan Hover */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Efek Hover Membesar */
+        .envelope-wrapper:hover {
+            transform: scale(1.15) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(255, 107, 129, 0.5);
+        }
+
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid var(--envelope-color);
+        }
+
+        .click-text {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            z-index: 21;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Gaya Kartu Surat */
+        .card {
+            position: absolute;
+            width: 85%;
+            background: white;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: scale(0.3) translateY(100px);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .card h1 { color: var(--heart-color); font-size: 1.6rem; margin-top: 0; }
+        .card p { color: var(--text-color); font-size: 1rem; line-height: 1.6; }
+
+        /* State Saat Terbuka (Amplop Hilang, Surat Muncul) */
+        .container.is-open .envelope-wrapper {
+            opacity: 0;
+            transform: scale(0.5) translateY(-200px);
+            pointer-events: none;
+        }
+
+        .container.is-open .card {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            z-index: 30;
+            pointer-events: auto;
+        }
+
+        .btn-love {
+            margin-top: 25px;
+            background: var(--heart-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="romanticMusic" preload="auto" loop>
+    <source src="HIVI! - Siapkah Kau 'Tuk Jatuh Cinta Lagi (Official Lyric Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div class="envelope-wrapper" onclick="openSurat()">
+            <div class="click-text">Klik untuk Kamu 💌</div>
+        </div>
+
+        <div class="card">
+            <h1>Maafin Aku Ya.. ❤️</h1>
+            <p>Aku tahu kata 'maaf' nggak akan langsung menghapus rasa kecewamu, tapi aku ingin kamu tahu kalau aku sungguh menyesal.</p>
+            <p><strong>Kamu adalah bagian terindah dalam hidupku, dan aku nggak mau kita hancur karena egoku.</strong></p>
+            <p>Bisa kita mulai lagi dengan senyuman? Aku sayang banget sama kamu.. 🥺</p>
+            <button class="btn-love" onclick="location.reload()">Sini Peluk! 🤗</button>
+        </div>
+    </div>
+
+    <script>
+        // Efek Hati Berjatuhan
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Fungsi Buka Surat & Mainkan Musik
+        function openSurat() {
+            const container = document.getElementById('mainContainer');
+            const music = document.getElementById('romanticMusic');
+            
+            container.classList.add('is-open');
+            if (music) {
+            music.volume = 1; // Set volume 50% supaya tidak kaget
+            const playPromise = music.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    console.log("Musik berhasil diputar!");
+                }).catch(error => {
+                    console.log("Gagal putar musik: ", error);
+                    // Jika gagal, coba putar lagi saat user berinteraksi dengan apapun di layar
+                    document.body.addEventListener('click', () => {
+                        music.play();
+                    }, { once: true });
+                });
+            }
+        }
+    }
+    </script>
+</body>
+</html>
